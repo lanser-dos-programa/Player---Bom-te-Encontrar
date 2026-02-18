@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at center, #111 0%, #000 70%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+.player {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+/* Nome do artista */
+.player::before {
+    content: "BK'";
+    display: block;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+/* Título */
+.player h2 {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+.stage {
+    position: relative;
+    height: 360px;
+    width: 100%;
+}
+
+/* =========================
+   BOTÃO
+========================= */
+#playBtn {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: none;
+
+    background: #1db954;
+    color: #000;
+    font-size: 28px;
+    cursor: pointer;
+
+    animation: pulse 2s infinite;
+    transition: transform 0.6s ease, opacity 0.4s ease;
+}
+
+.hide {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+.layout {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding-left: 0px;
+    gap: 40px;
+
+    pointer-events: none;
+}
+
+.card {
+    width: 250px;
+    height: 350px;
+    border-radius: 16px;
+    background-color: #111;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    opacity: 0;
+    transform: translateX(-90px) scale(0.95);
+    pointer-events: none;
+
+    transition: all 0.8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.disk {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #000 30%, #333 31%, #000 60%);
+
+    position: absolute;
+    left: 12px;
+    animation: spin 3s linear infinite;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.playing .layout {
+    pointer-events: auto;
+}
+
+.playing .card {
+    opacity: 1;
+    transform: translateX(-240px) scale(1);
+}
+
+.playing .disk {
+    animation-play-state: running;
+}
+
+.playing #lyrics {
+    pointer-events: auto;
+}
+
+.playing #playBtn {
+    transform: translate(-50%, -50%) translateX(-140px) scale(0.6);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#lyrics {
+  position: absolute;
+  top: 50%;
+  left: 75px;
+
+  transform: translateY(-50%);
+  width: 320px;
+  height: 160px;
+  overflow: hidden;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#lyricsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.3s ease;
+  transform: translateY(0);
+}
+
+.line {
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  font-size: 18px;
+}
+
+.line.visible {
+    opacity: 0.5;
+    transform: translateX(0) translateY(0);
+}
+
+.line.active {
+    opacity: 1;
+    color: #1db954;
+    font-size: 20px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 25px rgba(29, 185, 84, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(29, 185, 84, 0);
+    }
+}
